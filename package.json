@@ -1,15 +1,24 @@
 {
 	"scripts": {
-		"dev": "ts-node src/server.ts",
-		"build": "esbuild src/server.ts --bundle --platform=node --target=node18 --outfile=dist/server.js",
+		"dev": "ts-node src/bin/node.ts",
+		"build:node": "esbuild src/bin/node.ts --bundle --platform=node --target=node18 --outfile=dist/server.js",
+		"build:worker": "esbuild src/bin/worker.ts --bundle --platform=browser --target=es2022 --format=esm --outfile=dist/worker.js --minify",
+		"deploy": "pnpm build:worker && wrangler deploy",
 		"start": "node dist/server.js"
 	},
 	"dependencies": {
-		"express": "^5.2.1"
+		"@hono/node-server": "^1.19.9",
+		"axios": "^1.13.2",
+		"hono": "^4.11.4",
+		"linkedom": "^0.18.12",
+		"random-useragent": "^0.5.0",
+		"wrangler": "^4.59.2"
 	},
+	"type": "module",
 	"devDependencies": {
 		"@types/express": "^5.0.6",
 		"@types/node": "^25.0.6",
+		"@types/random-useragent": "^0.3.3",
 		"esbuild": "^0.27.2",
 		"ts-node": "^10.9.2",
 		"typescript": "^5.9.3"

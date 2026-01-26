@@ -1,10 +1,9 @@
-import express, { Request, Response } from 'express';
-import newsRouter from './routes/news';
+import { Hono } from 'hono'
+import newsRouter from './routes/news.ts'
 
-const server = express();
+const server = new Hono()
 
-server.use(express.json());
+// JSON body 解析（Hono 内置，不需要中间件）
+server.route('/news', newsRouter)
 
-server.use('/news', newsRouter);
-
-export default server;
+export default server

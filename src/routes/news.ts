@@ -1,11 +1,10 @@
-import express, {Request, Response} from 'express';
-import {controllerCheck} from '../controller/news';
+import { Hono } from 'hono'
+// import 
 
-const router = express.Router();
+const router = new Hono()
 
-// 启动查询
-router.post('/check', function (req: Request, res: Response) {
-    controllerCheck(req, res);
-});
+router.get('/list', async (c) => {
+  return c.json({ list: [] })
+})
 
-export default router;
+export default router

@@ -1,9 +1,10 @@
-import { Request, Response } from 'express';
-import { successRes } from '../utils/apiResponse';
-import { workerCheck } from '../task/news';
+import type { Request, Response } from 'express';
+import { successRes } from '../utils/apiResponse.ts';
+import { workerCnsa } from '../task/cnsa.ts';
 
 // 启动查询
 export async function controllerCheck(req: Request, res: Response) {
-    let { data } = req.body;
-    res.json(successRes({ message: '获取商品列表成功!', data: {} }));
+    // let { data } = req.body;
+    workerCnsa()
+    res.json(successRes({ message: 'hello Carrey!', data: {} }));
 }
